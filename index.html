@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JC PRIME | Tu valor, nuestro respaldo</title>
+<style>
+:root{
+  --gold:#c9a45d;
+  --gold2:#e5c77d;
+  --bg:#090909;
+  --panel:#141414;
+  --muted:#aaa;
+  --line:#292929;
+  --wa:#25D366;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#f4f1ea;
+  font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+
+/* Navegación */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(9,9,9,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:14px 0;
+}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.monogram{
+  width:44px;
+  height:44px;
+  border:1px solid var(--gold);
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:1px;
+  border-radius:4px;
+}
+.brand strong{display:block;letter-spacing:2px;color:var(--gold2);font-size:16px}
+.brand small{color:#999;font-size:10px;letter-spacing:2px;display:block}
+.links{display:flex;gap:20px;color:#ccc;font-size:14px;align-items:center;flex-wrap:wrap}
+.links a{padding:6px 2px;transition:color .2s}
+.links a:hover{color:var(--gold)}
+.nav-wa{
+  border:1px solid var(--gold);
+  color:var(--gold2);
+  padding:8px 14px !important;
+  border-radius:4px;
+  font-weight:700;
+  font-size:13px;
+}
+.nav-wa:hover{background:var(--gold);color:#090909 !important}
+
+/* Hero */
+.hero{
+  padding:72px 0 54px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:36px;
+  align-items:center;
+}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,5.6vw,64px);line-height:1.06;margin:14px 0}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:#bdbdbd;line-height:1.65;max-width:560px;margin:0 0 22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:linear-gradient(120deg,#b48b42,#e2c576);
+  color:#0a0a0a;
+  font-weight:800;
+  padding:14px 22px;
+  border-radius:5px;
+  font-size:14px;
+  letter-spacing:.4px;
+  border:0;
+  cursor:pointer;
+  transition:transform .15s,filter .15s;
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid #3c3426;
+  background:#131210;
+  color:#f4f1ea;
+  font-weight:600;
+  padding:14px 20px;
+  border-radius:5px;
+  font-size:14px;
+  transition:border-color .2s,color .2s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold2)}
+
+.hero-card{
+  min-height:340px;
+  border:1px solid #37312a;
+  border-radius:10px;
+  background:radial-gradient(circle at 65% 35%,#42351e 0,#1a1712 35%,#111 68%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:28px;
+}
+.hero-card .big{
+  font-size:90px;
+  line-height:1;
+  color:var(--gold);
+  font-weight:900;
+  letter-spacing:-8px;
+  text-shadow:0 8px 40px #9c792c55;
+}
+.hero-card h2{letter-spacing:5px;color:#e6c779;margin:14px 0 6px;font-size:24px}
+.hero-card small{letter-spacing:3px;color:#aaa;font-size:11px}
+
+/* Secciones */
+.section{padding:48px 0}
+.section h2{font-size:clamp(24px,4vw,30px);margin:6px 0 10px}
+.lead{color:#aaa;line-height:1.6;max-width:680px;margin:0}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.tile{border:1px solid var(--line);background:var(--panel);padding:22px;border-radius:8px}
+.tile .icon{font-size:26px}
+.tile h3{margin:10px 0 6px;color:#e3c275;font-size:18px}
+.tile p{color:#aaa;font-size:14px;line-height:1.55;margin:0}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.step{padding:22px;border-left:2px solid var(--gold);background:#111;border-radius:0 6px 6px 0}
+.step b{color:var(--gold);font-size:12px;letter-spacing:1.5px}
+.step h3{margin:8px 0 6px;font-size:18px}
+.step p{color:#aaa;line-height:1.5;font-size:14px;margin:0}
+
+/* Formulario */
+.formbox{
+  max-width:740px;
+  border:1px solid #333;
+  border-radius:9px;
+  background:#111;
+  padding:24px;
+  margin-top:22px;
+}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.label{font-size:13px;color:#ccc;margin-bottom:6px;display:block}
+input,select,textarea{
+  width:100%;
+  background:#090909;
+  border:1px solid #333;
+  color:#f4f4f4;
+  padding:12px;
+  border-radius:5px;
+  font:inherit;
+  font-size:15px;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+select:disabled{opacity:.65;cursor:not-allowed}
+textarea{min-height:96px;resize:vertical}
+.wide{grid-column:1/-1}
+.hidden{display:none !important}
+.mt-8{margin-top:8px}
+.photo-tip{
+  background:#171511;
+  border:1px dashed #4a3d24;
+  color:#d9c496;
+  padding:12px 14px;
+  border-radius:6px;
+  font-size:13px;
+  line-height:1.5;
+}
+.notice{font-size:13px;color:var(--gold2);margin-top:12px}
+
+/* Contacto profesional */
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:24px;
+}
+.contact-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:22px;
+  border-radius:8px;
+  transition:border-color .2s,transform .15s;
+}
+.contact-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.contact-card .tag{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+.contact-card h3{margin:6px 0 4px;font-size:18px;color:#f4f1ea}
+.contact-card p{margin:0;color:#aaa;font-size:14px;word-break:break-word}
+.contact-link{color:var(--gold2);font-size:13px;font-weight:700;margin-top:4px;display:inline-block}
+
+/* Botón flotante WhatsApp */
+.wa-float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:50;
+  background:linear-gradient(120deg,#b48b42,#e2c576);
+  color:#090909;
+  font-weight:800;
+  font-size:13px;
+  padding:12px 16px;
+  border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,.65);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid #f0d78c;
+}
+.wa-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#15803d;
+  display:inline-block;
+}
+
+/* Footer */
+.footer{
+  border-top:1px solid var(--line);
+  padding:28px 0 76px;
+  color:#999;
+  font-size:13px;
+}
+.footrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--gold2)}
+.gold{color:var(--gold)}
+
+/* Adaptación Celulares */
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding:34px 0 28px;gap:24px}
+  .hero-card{min-height:210px;padding:22px}
+  .hero-card .big{font-size:66px;letter-spacing:-5px}
+  .hero-card h2{font-size:20px}
+  .grid,.steps,.contact-grid{grid-template-columns:1fr;gap:12px}
+}
+
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .nav{flex-direction:column;align-items:stretch;gap:10px;padding:12px 0}
+  .links{
+    justify-content:space-between;
+    gap:8px;
+    padding-top:10px;
+    border-top:1px solid #1e1e1e;
+    font-size:13px;
+  }
+  .nav-wa{padding:6px 10px !important;font-size:12px}
+  .hero h1{font-size:34px;margin:10px 0}
+  .hero p{font-size:15px;margin-bottom:18px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn,.hero-actions .btn-outline{width:100%}
+  .section{padding:32px 0}
+  .formbox{padding:18px}
+  .formgrid{grid-template-columns:1fr;gap:12px}
+  .wide{grid-column:auto}
+  .formbox .btn{width:100%}
+  .wa-float{right:14px;bottom:14px;padding:11px 15px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">
+      <span class="monogram">JC</span>
+      <span>
+        <strong>JC PRIME</strong>
+        <small>PAWN SHOP ONLINE</small>
+      </span>
+    </a>
+    <nav class="links" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#tasacion">Tasar</a>
+      <a href="#contacto">Contacto</a>
+      <a class="nav-wa" href="https://wa.me/5491131536997?text=Hola%20JC%20PRIME%2C%20quiero%20hacer%20una%20consulta%20por%20una%20tasaci%C3%B3n." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="inicio">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">EMPEÑOS · COMPRA · VENTA</div>
+      <h1>Convertí tus objetos en <span>dinero.</span></h1>
+      <p>Una forma simple y segura de solicitar una tasación online. Contanos qué tenés, mandanos fotos por WhatsApp y recibí una propuesta personalizada.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://wa.me/5491131536997?text=Hola%20JC%20PRIME%2C%20quiero%20solicitar%20una%20tasaci%C3%B3n.%20Te%20env%C3%ADo%20los%20datos%20y%20fotos%20de%20mi%20art%C3%ADculo%3A" target="_blank" rel="noopener">SOLICITAR TASACIÓN POR WHATSAPP →</a>
+        <a class="btn-outline" href="#tasacion">Completar formulario</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="big">JC</div>
+      <h2>JC PRIME</h2>
+      <small>TU VALOR, NUESTRO RESPALDO</small>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="eyebrow">QUÉ RECIBIMOS</div>
+    <h2>¿Qué podés tasar?</h2>
+    <p class="lead">Consultá por distintos artículos. La tasación depende del estado, modelo y documentación disponible.</p>
+    <div class="grid">
+      <article class="tile">
+        <div class="icon">📱</div>
+        <h3>Celulares &amp; tecnología</h3>
+        <p>Smartphones, tablets, notebooks y otros equipos.</p>
+      </article>
+      <article class="tile">
+        <div class="icon">🎮</div>
+        <h3>Consolas</h3>
+        <p>PlayStation, Xbox, Nintendo y accesorios.</p>
+      </article>
+      <article class="tile">
+        <div class="icon">⌚</div>
+        <h3>Relojes &amp; joyas</h3>
+        <p>Relojes, cadenas, anillos y piezas de valor.</p>
+      </article>
+      <article class="tile">
+        <div class="icon">🛠️</div>
+        <h3>Herramientas</h3>
+        <p>Herramientas eléctricas y equipos seleccionados.</p>
+      </article>
+      <article class="tile">
+        <div class="icon">📺</div>
+        <h3>Electrodomésticos</h3>
+        <p>TVs y artículos que podamos evaluar.</p>
+      </article>
+      <article class="tile">
+        <div class="icon">📦</div>
+        <h3>Otros artículos</h3>
+        <p>¿Tenés algo distinto? Enviá tu consulta y lo vemos.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="como">
+    <div class="eyebrow">SIMPLE Y DIRECTO</div>
+    <h2>¿Cómo funciona?</h2>
+    <div class="steps">
+      <article class="step">
+        <b>01 · CONTANOS</b>
+        <h3>Mandá los datos y fotos</h3>
+        <p>Describí tu artículo, modelo, estado y enviá fotos reales por WhatsApp para poder evaluarlo.</p>
+      </article>
+      <article class="step">
+        <b>02 · EVALUAMOS</b>
+        <h3>Revisamos tu solicitud</h3>
+        <p>Analizamos la información y nos comunicamos con vos para darte una propuesta clara.</p>
+      </article>
+      <article class="step">
+        <b>03 · COORDINAMOS</b>
+        <h3>Si te sirve, avanzamos</h3>
+        <p>Confirmamos condiciones y coordinamos los próximos pasos de forma rápida y segura.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="tasacion">
+    <div class="eyebrow">PRIMER PASO</div>
+    <h2>Solicitá una tasación</h2>
+    <p class="lead">Completá los datos básicos y tocá el botón para abrir tu solicitud directamente en nuestro WhatsApp.</p>
+    <div class="formbox">
+      <form id="quote">
+        <div class="formgrid">
+          <div>
+            <label class="label" for="name">Nombre</label>
+            <input id="name" required placeholder="Tu nombre">
+          </div>
+          <div>
+            <label class="label" for="contact">Tu WhatsApp o teléfono</label>
+            <input id="contact" type="tel" required placeholder="Ej. 11 1234-5678">
+          </div>
+          <div>
+            <label class="label" for="item">Categoría del artículo</label>
+            <select id="item" required>
+              <option value="">Elegí una categoría</option>
+              <option value="Celular / Tecnología">Celular / Tecnología</option>
+              <option value="Notebook / PC">Notebook / PC</option>
+              <option value="Consola">Consola</option>
+              <option value="Joyas / Reloj">Joyas / Reloj</option>
+              <option value="Herramientas">Herramientas</option>
+              <option value="TV / Electrodoméstico">TV / Electrodoméstico</option>
+              <option value="Otro">Otro artículo</option>
+            </select>
+          </div>
+
+          <!-- Selector dinámico de Marca -->
+          <div id="brandBox">
+            <label class="label" for="brandSelect" id="brandLabel">Marca / Tipo</label>
+            <select id="brandSelect" required disabled>
+              <option value="">Primero elegí una categoría</option>
+            </select>
+            <input id="customBrand" class="hidden mt-8" placeholder="Escribí la marca o tipo de artículo">
+          </div>
+
+          <!-- Selector dinámico de Modelo -->
+          <div id="modelBox" class="wide">
+            <label class="label" for="modelSelect" id="modelLabel">Modelo / Especificación</label>
+            <select id="modelSelect" required disabled>
+              <option value="">Primero elegí la marca</option>
+            </select>
+            <input id="customModel" class="hidden mt-8" placeholder="Escribí el modelo o descripción exacta">
+          </div>
+
+          <div class="wide">
+            <label class="label" for="details">Detalles y estado</label>
+            <textarea id="details" placeholder="Contanos el estado, capacidad (GB), accesorios, caja, cargador, factura o detalles..."></textarea>
+          </div>
+          <div class="wide photo-tip">
+            📸 <strong>Envío de fotos:</strong> Al enviar la solicitud se abrirá nuestro chat de WhatsApp con tus datos listos. Adjuntá allí las fotos del artículo para agilizar la tasación.
+          </div>
+          <div class="wide">
+            <button class="btn" type="submit">ENVIAR SOLICITUD POR WHATSAPP →</button>
+          </div>
+        </div>
+      </form>
+      <div id="result" class="notice" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" id="contacto">
+    <div class="eyebrow">ATENCIÓN DIRECTA</div>
+    <h2>Contacto JC PRIME</h2>
+    <p class="lead">Escribinos por el canal que te quede más cómodo para consultas, tasaciones o envío de fotos.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="https://wa.me/5491131536997?text=Hola%20JC%20PRIME%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener">
+        <div>
+          <span class="tag">WHATSAPP DIRECTO</span>
+          <h3>+54 9 11 3153-6997</h3>
+          <p>Consultas rápidas, tasaciones y envío de fotos desde tu celular.</p>
+        </div>
+        <span class="contact-link">Abrir chat de WhatsApp →</span>
+      </a>
+
+      <a class="contact-card" href="mailto:trapanileonel69@gmail.com?subject=Consulta%20-%20JC%20PRIME">
+        <div>
+          <span class="tag">CORREO ELECTRÓNICO</span>
+          <h3>trapanileonel69@gmail.com</h3>
+          <p>Para consultas detalladas, listados de artículos o documentación.</p>
+        </div>
+        <span class="contact-link">Enviar correo →</span>
+      </a>
+
+      <a class="contact-card" href="https://www.facebook.com/share/1JXh6wRpX5/" target="_blank" rel="noopener">
+        <div>
+          <span class="tag">REDES SOCIALES</span>
+          <h3>Facebook Oficial</h3>
+          <p>Seguinos y escribinos también por mensaje directo en Facebook.</p>
+        </div>
+        <span class="contact-link">Visitar página de Facebook →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<a class="wa-float" href="https://wa.me/5491131536997?text=Hola%20JC%20PRIME%2C%20quiero%20tasar%20un%20art%C3%ADculo." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <span class="wa-dot"></span> WhatsApp Tasaciones
+</a>
+
+<footer class="footer">
+  <div class="wrap footrow">
+    <div>
+      <strong class="gold">JC PRIME</strong> · Pawn Shop Online<br>
+      <span>Tu valor, nuestro respaldo. · Atención online · Argentina</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://wa.me/5491131536997" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:trapanileonel69@gmail.com">Correo</a>
+      <a href="https://www.facebook.com/share/1JXh6wRpX5/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div>© JC PRIME</div>
+  </div>
+</footer>
+
+<script>
+const CATALOG = {
+  "Celular / Tecnología": {
+    brandLabel: "Marca del celular / equipo",
+    modelLabel: "Modelo",
+    brands: {
+      "Samsung": [
+        "Galaxy S26 Ultra", "Galaxy S26+", "Galaxy S26",
+        "Galaxy S25 Ultra", "Galaxy S25+", "Galaxy S25",
+        "Galaxy S24 Ultra", "Galaxy S24+", "Galaxy S24", "Galaxy S24 FE",
+        "Galaxy S23 Ultra", "Galaxy S23+", "Galaxy S23", "Galaxy S23 FE",
+        "Galaxy S22 Ultra", "Galaxy S22+", "Galaxy S22",
+        "Galaxy S21 Ultra", "Galaxy S21+", "Galaxy S21", "Galaxy S21 FE",
+        "Galaxy Z Fold 6", "Galaxy Z Fold 5", "Galaxy Z Fold 4",
+        "Galaxy Z Flip 6", "Galaxy Z Flip 5", "Galaxy Z Flip 4",
+        "Galaxy A55", "Galaxy A54", "Galaxy A53", "Galaxy A52",
+        "Galaxy A35", "Galaxy A34", "Galaxy A33",
+        "Galaxy A25", "Galaxy A24", "Galaxy A15", "Galaxy A14", "Galaxy A05 / A05s",
+        "Galaxy Tab S9 / S9 FE", "Galaxy Tab S8", "Galaxy Tab A9 / A9+"
+      ],
+      "Apple (iPhone / iPad)": [
+        "iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17",
+        "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16",
+        "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15",
+        "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14",
+        "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13", "iPhone 13 mini",
+        "iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 12", "iPhone 12 mini",
+        "iPhone 11 Pro Max", "iPhone 11 Pro", "iPhone 11",
+        "iPhone SE (3ª gen)", "iPhone SE (2ª gen)",
+        "iPad Pro (M1/M2/M4)", "iPad Air", "iPad 10ª / 9ª gen", "iPad mini"
+      ],
+      "Motorola": [
+        "Edge 50 Ultra", "Edge 50 Pro", "Edge 50 Fusion", "Edge 50 Neo",
+        "Edge 40 Pro", "Edge 40", "Edge 40 Neo",
+        "Edge 30 Ultra", "Edge 30 Fusion", "Edge 30 Pro", "Edge 30", "Edge 30 Neo",
+        "Razr 50 Ultra", "Razr 50", "Razr 40 Ultra", "Razr 40",
+        "Moto G85", "Moto G84", "Moto G75", "Moto G73", "Moto G72",
+        "Moto G60", "Moto G54", "Moto G53", "Moto G52",
+        "Moto G42", "Moto G34", "Moto G32", "Moto G24", "Moto G23", "Moto G22",
+        "Moto G14", "Moto G13", "Moto E14", "Moto E13"
+      ],
+      "Xiaomi / Redmi / POCO": [
+        "Xiaomi 14 Ultra", "Xiaomi 14", "Xiaomi 14T Pro", "Xiaomi 14T",
+        "Xiaomi 13T Pro", "Xiaomi 13T", "Xiaomi 13 Pro", "Xiaomi 13",
+        "Xiaomi 12 Pro", "Xiaomi 12", "Xiaomi 12T Pro", "Xiaomi 12T",
+        "Redmi Note 13 Pro+ 5G", "Redmi Note 13 Pro", "Redmi Note 13",
+        "Redmi Note 12 Pro+ 5G", "Redmi Note 12 Pro", "Redmi Note 12",
+        "Redmi Note 11 Pro", "Redmi Note 11", "Redmi 13C", "Redmi 12",
+        "POCO X6 Pro", "POCO X6", "POCO X5 Pro", "POCO F6 Pro", "POCO F6", "POCO F5",
+        "Xiaomi Pad 6", "Redmi Pad SE"
+      ],
+      "Google Pixel": [
+        "Pixel 9 Pro XL", "Pixel 9 Pro", "Pixel 9",
+        "Pixel 8 Pro", "Pixel 8", "Pixel 8a",
+        "Pixel 7 Pro", "Pixel 7", "Pixel 7a",
+        "Pixel 6 Pro", "Pixel 6", "Pixel 6a"
+      ],
+      "Huawei": [
+        "Pura 70 Ultra", "Pura 70 Pro", "Pura 70",
+        "P60 Pro", "P50 Pro", "P40 Pro", "P30 Pro", "P30",
+        "Mate 50 Pro", "Nova 12s", "Nova 11", "MatePad"
+      ],
+      "Realme / Honor / OnePlus": [
+        "Realme 12 Pro+", "Realme 12 Pro", "Realme 11 Pro+", "Realme C67", "Realme GT 6",
+        "Honor Magic6 Pro", "Honor 200 Pro", "Honor 200", "Honor 90", "Honor X8b",
+        "OnePlus 12", "OnePlus 12R", "OnePlus 11", "OnePlus Nord 4", "OnePlus Nord 3"
+      ],
+      "TCL / ZTE / LG": [
+        "TCL 50 Pro NXTPAPER", "TCL 50 SE", "TCL 40 NXTPAPER", "TCL 40 SE", "TCL 408",
+        "ZTE Blade V50 Design", "ZTE Blade V40", "ZTE Blade A73", "Nubia Neo 2 5G",
+        "LG Velvet", "LG Wing", "LG K62", "LG K52"
+      ]
+    }
+  },
+
+  "Notebook / PC": {
+    brandLabel: "Marca de Notebook / PC",
+    modelLabel: "Línea o modelo",
+    brands: {
+      "Apple (MacBook / iMac)": [
+        "MacBook Air M3 (13" / 15")", "MacBook Air M2 (13" / 15")", "MacBook Air M1",
+        "MacBook Pro 16" (M1/M2/M3/M4)", "MacBook Pro 14" (M1/M2/M3/M4)", "MacBook Pro 13"",
+        "iMac 24" (M1/M3)", "Mac mini (M1/M2/M4)"
+      ],
+      "Lenovo": [
+        "IdeaPad 1 / 3 / 5", "IdeaPad Slim 3 / 5", "IdeaPad Gaming 3",
+        "LOQ 15", "Legion 5 / 5 Pro / 7",
+        "ThinkPad T14 / T480 / T490", "ThinkPad X1 Carbon", "ThinkBook 14 / 15", "Yoga 7 / 9"
+      ],
+      "HP": [
+        "HP 240 / 245 / 250 / 255 G8-G10", "HP Pavilion 14 / 15", "HP Pavilion Gaming",
+        "HP Victus 15 / 16", "HP Omen 15 / 16",
+        "HP Envy x360", "HP Spectre x360", "HP ProBook / EliteBook"
+      ],
+      "Dell": [
+        "Inspiron 14 / 15 (3000 / 5000)", "Vostro 3400 / 3520",
+        "Latitude 3420 / 5420 / 7420", "XPS 13 / 15 / 17",
+        "Dell G15 Gaming", "Alienware m15 / m16 / x14"
+      ],
+      "Asus": [
+        "VivoBook 14 / 15 / 16", "VivoBook Go", "ZenBook 13 / 14 / OLED",
+        "TUF Gaming F15 / A15", "ROG Strix G15 / G16", "ROG Zephyrus G14 / G16"
+      ],
+      "Acer": [
+        "Aspire 3 / 5", "Swift 3 / Go 14",
+        "Nitro 5 / Nitro V 15", "Predator Helios 300 / Neo 16"
+      ],
+      "MSI / Gigabyte / Razer": [
+        "MSI Thin GF63 / Cyborg 15", "MSI Katana 15 / Pulse", "MSI Modern 14 / 15",
+        "Gigabyte G5 / Aorus", "Razer Blade 14 / 15 / 16"
+      ],
+      "Banghó / EXO / Noblex / Positivo BGH": [
+        "Banghó Max L4 / L5", "Banghó Bes / Game Master",
+        "EXO Smart", "Noblex N14 / N15", "Positivo BGH"
+      ],
+      "PC de Escritorio / Gamer": [
+        "PC Gamer completa (Ryzen / Intel + GPU)", "PC de oficina / hogar",
+        "Mini PC", "Monitor Gamer / Profesional"
+      ]
+    }
+  },
+
+  "Consola": {
+    brandLabel: "Marca de consola",
+    modelLabel: "Modelo de consola",
+    brands: {
+      "Sony PlayStation": [
+        "PlayStation 5 Pro", "PlayStation 5 Slim (con lectora)", "PlayStation 5 Slim Digital",
+        "PlayStation 5 Estándar (con lectora)", "PlayStation 5 Digital Edition",
+        "PlayStation Portal", "PlayStation VR2",
+        "PlayStation 4 Pro (1TB)", "PlayStation 4 Slim (500GB / 1TB)", "PlayStation 4 Fat",
+        "PS Vita / PSP"
+      ],
+      "Microsoft Xbox": [
+        "Xbox Series X (1TB / 2TB)", "Xbox Series S (512GB / 1TB Black)",
+        "Xbox One X", "Xbox One S", "Xbox One Fat"
+      ],
+      "Nintendo": [
+        "Nintendo Switch OLED", "Nintendo Switch (V1 / V2)", "Nintendo Switch Lite",
+        "Nintendo 3DS / New 3DS XL", "Nintendo Wii U / Wii"
+      ],
+      "Consolas Portátiles PC / Retro": [
+        "Steam Deck OLED", "Steam Deck LCD",
+        "Asus ROG Ally / ROG Ally X", "Lenovo Legion Go",
+        "Logitech G Cloud", "Anbernic / Retroid Pocket"
+      ],
+      "Meta / Realidad Virtual": [
+        "Meta Quest 3", "Meta Quest 3S", "Meta Quest 2"
+      ]
+    }
+  },
+
+  "Joyas / Reloj": {
+    brandLabel: "Tipo o marca",
+    modelLabel: "Pieza / Modelo",
+    brands: {
+      "Relojes Suizos / Alta Gama": [
+        "Rolex (Submariner, Datejust, Oyster, etc.)", "Omega (Seamaster, Speedmaster, etc.)",
+        "TAG Heuer (Formula 1, Aquaracer, Carrera)", "Longines", "Tissot",
+        "Victorinox Swiss Army", "Swatch / MoonSwatch", "Hamilton / Mido / Certina"
+      ],
+      "Relojes Japoneses / Moda": [
+        "Seiko (5 Sports, Prospex, Presage, etc.)", "Casio G-Shock / Edifice / Vintage",
+        "Citizen (Eco-Drive, Promaster)", "Orient (Bambino, Mako, Kamasu)",
+        "Fossil / Festina / Tommy Hilfiger / Michael Kors"
+      ],
+      "Smartwatches": [
+        "Apple Watch Ultra 2 / Ultra", "Apple Watch Series 10 / 9 / 8 / 7", "Apple Watch SE",
+        "Samsung Galaxy Watch 7 / Watch Ultra", "Samsung Galaxy Watch 6 / 5 / 4",
+        "Garmin (Fenix, Forerunner, Venu, Instinct)", "Huawei Watch GT / Fit", "Amazfit"
+      ],
+      "Oro (18k / 14k / Lingotes / Monedas)": [
+        "Cadena / Collar de oro", "Anillo / Alianza de oro", "Pulsera / Esclava de oro",
+        "Aros / Dije de oro", "Monedas de oro / Lingotes certificados"
+      ],
+      "Plata 925 / Piedras / Joyería": [
+        "Cadena / Pulsera de plata 925", "Anillo / Dije de plata 925",
+        "Joyería con brillantes / piedras preciosas", "Piezas antiguas de colección"
+      ]
+    }
+  },
+
+  "Herramientas": {
+    brandLabel: "Marca de herramienta",
+    modelLabel: "Tipo / Modelo",
+    brands: {
+      "DeWalt": [
+        "Taladro / Atornillador inalámbrico (12V / 20V)", "Rotomartillo SDS Plus / Max",
+        "Amoladora angular", "Sierra circular / Caladora / Ingletadora",
+        "Llave de impacto", "Combo de herramientas inalámbricas"
+      ],
+      "Makita": [
+        "Taladro / Atornillador (12V / 18V LXT)", "Rotomartillo",
+        "Amoladora angular", "Sierra circular / Caladora / Ingletadora",
+        "Lijadora / Cepillo / Router", "Combo de herramientas"
+      ],
+      "Bosch": [
+        "Taladro / Atornillador Bosch Azul (Profesional)", "Rotomartillo GBH",
+        "Amoladora GWS", "Nivel láser GLL", "Sierra circular / Caladora"
+      ],
+      "Milwaukee": [
+        "Taladro / Atornillador M12 / M18 Fuel", "Llave de impacto M18",
+        "Rotomartillo / Amoladora M18", "Packout / Kit combinado"
+      ],
+      "Black+Decker / Stanley / Einhell / Skil": [
+        "Taladro percutor / inalámbrico", "Amoladora angular",
+        "Sierra circular / Caladora", "Hidrolavadora / Sopladora", "Lijadora / Multiherramienta"
+      ],
+      "Soldadoras / Compresores / Medición": [
+        "Soldadora Inverter (Lusqtoff, Gamma, ESAB, etc.)", "Compresor de aire",
+        "Generador eléctrico", "Escáner automotriz / Tester profesional"
+      ]
+    }
+  },
+
+  "TV / Electrodoméstico": {
+    brandLabel: "Marca del equipo",
+    modelLabel: "Tipo / Pulgadas / Modelo",
+    brands: {
+      "Samsung": [
+        "Smart TV 32" / 43"", "Smart TV 50" / 55" 4K UHD",
+        "Smart TV 65" / 75" 4K / QLED / Neo QLED", "Barra de sonido (Soundbar)",
+        "Proyector The Freestyle"
+      ],
+      "LG": [
+        "Smart TV 32" / 43"", "Smart TV 50" / 55" 4K UHD / NanoCell",
+        "Smart TV 65" / 75" 4K / QNED", "Smart TV OLED (48" / 55" / 65")",
+        "Barra de sonido / Equipo XBOOM"
+      ],
+      "Sony": [
+        "Smart TV Bravia 43" / 50" / 55" / 65"", "Parlante portátil SRS / Party",
+        "Sistema de audio / Barra de sonido", "Cámara Alpha / Cybershot"
+      ],
+      "Philips / TCL / Hisense / Noblex": [
+        "Smart TV 32" / 40" / 43"", "Smart TV 50" / 55" 4K",
+        "Smart TV 65" / 75" 4K / QLED / MiniLED", "Google TV / Android TV"
+      ],
+      "Audio / Parlantes (JBL, Bose, Marshall, Harman)": [
+        "JBL Boombox / PartyBox / Xtreme / Charge / Flip",
+        "Bose SoundLink / Smart Speaker", "Marshall Acton / Stanmore / Woburn",
+        "Harman Kardon Onyx Studio / Aura", "Auriculares Sony WH-1000XM / AirPods Max"
+      ],
+      "Pequeños Electrodomésticos / Café / Hogar": [
+        "Cafetera Express / Nespresso / Dolce Gusto", "Aspiradora Robot / Inalámbrica (Dyson, Xiaomi)",
+        "Freidora de aire (Air Fryer)", "Microondas / Horno eléctrico", "Aire acondicionado portátil"
+      ]
+    }
+  },
+
+  "Otro": {
+    brandLabel: "Rubro del artículo",
+    modelLabel: "Descripción del artículo",
+    brands: {
+      "Instrumentos Musicales": [
+        "Guitarra eléctrica / criolla / acústica (Fender, Gibson, Squier, Epiphone, etc.)",
+        "Bajo eléctrico", "Teclado / Piano digital (Yamaha, Casio, Roland, Korg)",
+        "Controlador DJ / Consola / Placa de audio (Pioneer, Focusrite)", "Amplificador"
+      ],
+      "Cámaras / Fotografía / Drones": [
+        "Cámara DSLR / Mirrorless (Canon, Nikon, Sony, Fujifilm)",
+        "Lente / Objetivo fotográfico", "Drone DJI (Mini, Air, Mavic, Avata)",
+        "Cámara de acción (GoPro Hero, DJI Osmo Action)"
+      ],
+      "Movilidad / Bicicletas / Monopatines": [
+        "Monopatín eléctrico (Xiaomi, Segway Ninebot, Philco, etc.)",
+        "Bicicleta Mountain Bike / Ruta / Plegable (Venzo, Raleigh, Giant, Specialized)"
+      ]
+    }
+  }
+};
+
+const itemSelect = document.getElementById('item');
+const brandSelect = document.getElementById('brandSelect');
+const brandLabel = document.getElementById('brandLabel');
+const customBrandInput = document.getElementById('customBrand');
+
+const modelSelect = document.getElementById('modelSelect');
+const modelLabel = document.getElementById('modelLabel');
+const customModelInput = document.getElementById('customModel');
+
+function resetSelect(selectEl, placeholderText, disabled) {
+  selectEl.innerHTML = '';
+  const opt = document.createElement('option');
+  opt.value = '';
+  opt.textContent = placeholderText;
+  selectEl.appendChild(opt);
+  selectEl.disabled = !!disabled;
+}
+
+function hideCustom(inputEl) {
+  inputEl.classList.add('hidden');
+  inputEl.required = false;
+  inputEl.value = '';
+}
+
+function showCustom(inputEl, focusIt) {
+  inputEl.classList.remove('hidden');
+  inputEl.required = true;
+  if (focusIt) inputEl.focus();
+}
+
+// 1. Al cambiar la Categoría
+itemSelect.addEventListener('change', function() {
+  const category = itemSelect.value;
+  hideCustom(customBrandInput);
+  hideCustom(customModelInput);
+
+  if (!category || !CATALOG[category]) {
+    brandLabel.textContent = 'Marca / Tipo';
+    modelLabel.textContent = 'Modelo / Especificación';
+    resetSelect(brandSelect, 'Primero elegí una categoría', true);
+    resetSelect(modelSelect, 'Primero elegí la marca', true);
+    return;
+  }
+
+  const catData = CATALOG[category];
+  brandLabel.textContent = catData.brandLabel;
+  modelLabel.textContent = catData.modelLabel;
+
+  resetSelect(brandSelect, 'Elegí una opción', false);
+  Object.keys(catData.brands).forEach(function(brandName) {
+    const opt = document.createElement('option');
+    opt.value = brandName;
+    opt.textContent = brandName;
+    brandSelect.appendChild(opt);
+  });
+
+  const otherBrandOpt = document.createElement('option');
+  otherBrandOpt.value = '__OTHER__';
+  otherBrandOpt.textContent = 'Otra marca / tipo (escribir manualmente)';
+  brandSelect.appendChild(otherBrandOpt);
+
+  resetSelect(modelSelect, 'Primero elegí la marca / tipo', true);
+});
+
+// 2. Al cambiar la Marca
+brandSelect.addEventListener('change', function() {
+  const category = itemSelect.value;
+  const brand = brandSelect.value;
+  hideCustom(customModelInput);
+
+  if (!brand) {
+    hideCustom(customBrandInput);
+    resetSelect(modelSelect, 'Primero elegí la marca / tipo', true);
+    return;
+  }
+
+  if (brand === '__OTHER__') {
+    showCustom(customBrandInput, true);
+    modelSelect.innerHTML = '<option value="__OTHER__">Escribir modelo manualmente</option>';
+    modelSelect.value = '__OTHER__';
+    modelSelect.disabled = false;
+    showCustom(customModelInput, false);
+    return;
+  }
+
+  hideCustom(customBrandInput);
+  resetSelect(modelSelect, 'Elegí el modelo o línea', false);
+
+  const models = (CATALOG[category] && CATALOG[category].brands[brand]) || [];
+  models.forEach(function(modelName) {
+    const opt = document.createElement('option');
+    opt.value = modelName;
+    opt.textContent = modelName;
+    modelSelect.appendChild(opt);
+  });
+
+  const otherModelOpt = document.createElement('option');
+  otherModelOpt.value = '__OTHER__';
+  otherModelOpt.textContent = 'Otro modelo (escribir manualmente)';
+  modelSelect.appendChild(otherModelOpt);
+});
+
+// 3. Al cambiar el Modelo
+modelSelect.addEventListener('change', function() {
+  if (modelSelect.value === '__OTHER__') {
+    showCustom(customModelInput, true);
+  } else {
+    hideCustom(customModelInput);
+  }
+});
+
+// 4. Envío del formulario a WhatsApp
+document.getElementById('quote').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const contact = document.getElementById('contact').value.trim();
+  const category = itemSelect.value.trim();
+  const details = document.getElementById('details').value.trim();
+
+  const selectedBrand = brandSelect.value === '__OTHER__'
+    ? customBrandInput.value.trim()
+    : brandSelect.value.trim();
+
+  const selectedModel = modelSelect.value === '__OTHER__'
+    ? customModelInput.value.trim()
+    : modelSelect.value.trim();
+
+  const message =
+    "Hola JC PRIME, quiero solicitar una tasación:
+
+" +
+    "• Nombre: " + name + "
+" +
+    "• Contacto: " + contact + "
+" +
+    "• Categoría: " + category + "
+" +
+    "• Marca / Tipo: " + selectedBrand + "
+" +
+    "• Modelo: " + selectedModel + "
+" +
+    (details ? "• Detalles: " + details + "
+" : "") +
+    "
+(Adjunto fotos del artículo a continuación)";
+
+  const waUrl = "https://wa.me/5491131536997?text=" + encodeURIComponent(message);
+
+  document.getElementById('result').textContent = "Abriendo WhatsApp con tu solicitud preparada...";
+  window.open(waUrl, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
